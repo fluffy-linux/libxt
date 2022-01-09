@@ -729,11 +729,11 @@ The detail field is supported for the following event types:
     </row>
     <row>
       <entry>ButtonPress</entry>
-      <entry>button from event <emphasis>detail</emphasis></entry>
+      <entry>&ldquo;Button&rdquo; followed by button from event <emphasis>detail</emphasis> (e.g. <function>Button1</function>)</entry>
     </row>
     <row>
       <entry>ButtonRelease</entry>
-      <entry>button from event <emphasis>detail</emphasis></entry>
+      <entry>&ldquo;Button&rdquo; followed by button from event <emphasis>detail</emphasis> (e.g. <function>Button42</function>)</entry>
     </row>
     <row>
       <entry>MotionNotify</entry>
