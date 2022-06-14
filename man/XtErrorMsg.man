@@ -40,13 +40,13 @@ XtErrorMsg, XtSetErrorMsgHandler, XtWarningMsg, XtSetWarningMsgHandler \- high-l
 .SH SYNTAX
 #include <X11/Intrinsic.h>
 .HP
-void XtErrorMsg(const char *\fIname\fP,
+_X_NORETURN void XtErrorMsg(const char *\fIname\fP,
 const char *\fItype\fP,
 const char *\fIclass\fP,
 const char *\fIdefaultMsg\fP,
 String *\fIparams\fP, Cardinal *\fInum_params\fP);
 .HP
-void XtSetErrorMsgHandler(XtErrorMsgHandler \fImsg_handler\fP);
+void XtSetErrorMsgHandler(_X_NORETURN XtErrorMsgHandler \fImsg_handler\fP);
 .HP
 void XtSetWarningMsgHandler(XtErrorMsgHandler \fImsg_handler\fP);
 .HP
