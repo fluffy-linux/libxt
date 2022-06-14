@@ -226,7 +226,7 @@ IsOutside(XKeyEvent *e, Widget w)
 
     /*
      * if the pointer is outside the shell or inside
-     * the window try to see if it would recieve the
+     * the window try to see if it would receive the
      * focus
      */
     XtTranslateCoords(w, 0, 0, &left, &top);
@@ -428,7 +428,7 @@ GetShell(Widget widget)
 }
 
 /*
- * Check that widget really has Xt focus due to it having recieved an
+ * Check that widget really has Xt focus due to it having received an
  * event
  */
 typedef enum { NotActive = 0, IsActive, IsTarget } ActiveType;

@@ -249,7 +249,7 @@ These modifiers and any others: mod1 mod2 &lt;event&gt; detail
 
 <para>
 The use of &ldquo;None&rdquo; for a modifier list is identical to the use
-of an exclamation point with no modifers.
+of an exclamation point with no modifiers.
 </para>
 
 <informaltable frame='topbot'>

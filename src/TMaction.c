@@ -906,7 +906,7 @@ _XtPopupInitialize(XtAppContext app)
      * The _XtGlobalTM.newMatchSemantics flag determines whether
      * we support old or new matching
      * behavior. This is mainly an issue of whether subsequent lhs will
-     * get pushed up in the match table if a lhs containing thier initial
+     * get pushed up in the match table if a lhs containing this initial
      * sequence has already been encountered. Currently inited to False;
      */
 #ifdef NEW_TM

@@ -1697,7 +1697,7 @@ XtCvtStringToCommandArgArray(Display *dpy,
                 (IsWhitespace(*(src + 1)) || IsNewline(*(src + 1)))) {
                 len = (int) (src - start);
                 if (len) {
-                    /* copy preceeding part of token */
+                    /* copy preceding part of token */
                     memcpy(dst, start, (size_t) len);
                     dst += len;
                 }

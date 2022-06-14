@@ -53,7 +53,7 @@ XORG_WITH_PERL
 # Checks for header files.
 AC_CHECK_HEADER([alloca.h], AC_DEFINE(INCLUDE_ALLOCA_H, 1, [Define to 1 if Xalloca.h should include <alloca.h>]))
 
-# Obtain compiler/linker options for depedencies
+# Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(XT, sm ice x11 xproto kbproto)
 
 # Set-up variables to use build machine compiler when cross-compiling

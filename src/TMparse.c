@@ -709,7 +709,7 @@ ParseModifiers(register String str, EventPtr event, Boolean *error)
             ScanWhitespace(str);
             return str;
         }
-        else if (Qmod == QAny) {        /*backward compatability */
+        else if (Qmod == QAny) {        /*backward compatibility */
             event->event.modifierMask = 0;
             event->event.modifiers = AnyModifier;
             ScanWhitespace(str);

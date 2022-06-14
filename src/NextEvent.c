@@ -601,7 +601,7 @@ _XtWaitForSomething(XtAppContext app,
     if (app->lock == (ThreadAppProc) NULL)
         drop_lock = FALSE;
 #else
-    drop_lock = drop_lock;      /* avoid unsed warning */
+    drop_lock = drop_lock;      /* avoid unused warning */
 #endif
 
     InitTimes((Boolean) block, howlong, &wt);
@@ -649,14 +649,14 @@ _XtWaitForSomething(XtAppContext app,
             nfds = IoWait(&wt, &wf);
         if (nfds == -1) {
             /*
-             *  interrupt occured recalculate time value and wait again.
+             *  interrupt occurred recalculate time value and wait again.
              */
             if (errno == EINTR || errno == EAGAIN) {
                 if (errno == EAGAIN) {
-                    errno = 0;  /* errno is not self reseting */
+                    errno = 0;  /* errno is not self resetting */
                     continue;
                 }
-                errno = 0;      /* errno is not self reseting */
+                errno = 0;      /* errno is not self resetting */
 
                 /* was it interrupted by a signal that we care about? */
                 if (!ignoreSignals && app->signalQueue != NULL) {
@@ -1002,7 +1002,7 @@ XtNoticeSignal(XtSignalId id)
      *
      * Lastly, and perhaps most importantly, since POSIX threads
      * says that the handling of asynchronous signals in a synchronous
-     * threads environment is undefined. Therefor it would be an
+     * threads environment is undefined. Therefore it would be an
      * error for both signals and threads to be in use in the same
      * program.
      */

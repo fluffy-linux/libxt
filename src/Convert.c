@@ -698,7 +698,7 @@ XtDirectConvert(XtConverter converter,
     (*to).addr = NULL;
     (*converter) (args, &num_args, from, to);
     /* This memory can never be freed since we don't know the Display
-     * or app context from which to compute the persistance */
+     * or app context from which to compute the persistence */
     {
         CacheEnter(&globalHeap, (XtTypeConverter) converter, args, num_args,
                    from, to, (to->addr != NULL), hash, False, False,

@@ -979,7 +979,7 @@ OwnSelection(Widget widget,
             XtAddCallback(widget, XtNdestroyCallback,
                           WidgetDestroyed, (XtPointer) ctx);
         }
-        ctx->widget = widget;   /* Selection offically changes hands. */
+        ctx->widget = widget;   /* Selection officially changes hands. */
         ctx->time = time;
         ctx->serial = serial;
     }

@@ -2036,7 +2036,7 @@ ComposeTranslations(Widget dest,
  * If a GetValues is done on a translation resource that contains
  * accelerators we need to return the accelerator context in addition
  * to the pure translations.  Since this means returning memory that
- * the client controlls but we still own, we will track the "headers"
+ * the client controls but we still own, we will track the "headers"
  * that we return (via a linked list pointed to from the bindData) and
  * free it at destroy time.
  */
