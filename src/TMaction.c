@@ -574,7 +574,6 @@ void
 _XtBindActions(Widget widget, XtTM tm)
 {
     XtTranslations xlations = tm->translations;
-    TMSimpleStateTree stateTree;
     int globalUnbound = 0;
     Cardinal i;
     TMBindData bindData = (TMBindData) tm->proc_table;
@@ -587,6 +586,8 @@ _XtBindActions(Widget widget, XtTM tm)
         return;
 
     for (i = 0; i < xlations->numStateTrees; i++) {
+        TMSimpleStateTree stateTree;
+
         stateTree = (TMSimpleStateTree) xlations->stateTreeTbl[i];
         if (bindData->simple.isComplex) {
             complexBindProcs = TMGetComplexBindEntry(bindData, i);

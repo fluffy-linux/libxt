@@ -817,7 +817,7 @@ XtCvtStringToFloat(Display *dpy,
                    XtPointer *closure_ret _X_UNUSED)
 {
     int ret;
-    float f, nan;
+    float f, nan = 0.0;
 
     (void) sscanf("NaN", "%g",
                   toVal->addr != NULL ? (float *) toVal->addr : &nan);

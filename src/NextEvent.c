@@ -601,7 +601,7 @@ _XtWaitForSomething(XtAppContext app,
     if (app->lock == (ThreadAppProc) NULL)
         drop_lock = FALSE;
 #else
-    drop_lock = drop_lock;      /* avoid unused warning */
+    (void) drop_lock;           /* avoid unused warning */
 #endif
 
     InitTimes((Boolean) block, howlong, &wt);

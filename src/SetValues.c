@@ -151,8 +151,6 @@ CallConstraintSetValues(ConstraintWidgetClass class,
     XtSetValuesFunc set_values;
 
     if ((WidgetClass) class != constraintWidgetClass) {
-        ConstraintWidgetClass superclass;
-
         if (class == NULL) {
             XtAppErrorMsg(XtWidgetToApplicationContext(current),
                           "invalidClass", "constraintSetValue",
@@ -161,6 +159,8 @@ CallConstraintSetValues(ConstraintWidgetClass class,
                           NULL, NULL);
         }
         else {
+            ConstraintWidgetClass superclass;
+
             LOCK_PROCESS;
             superclass = (ConstraintWidgetClass) class->core_class.superclass;
             UNLOCK_PROCESS;

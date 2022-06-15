@@ -665,9 +665,11 @@ _search_widget_tree(Widget w, char *resource, char *value)
     Widget parent = w;
     char *last_part;
     char *remainder = NULL;
-    char last_token;
     char *loose, *tight;
     int loose_len, tight_len;
+
+    if (resource == NULL)
+        return;
 
     /*
      * Find the root of the tree given any widget
@@ -705,6 +707,8 @@ _search_widget_tree(Widget w, char *resource, char *value)
      * etc.)
      */
     if (remainder) {
+        char last_token;
+
         last_token = _get_last_part(remainder, &last_part);
         /*
          * this case covers resources of only one level (eg. *background)

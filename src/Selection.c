@@ -1714,7 +1714,7 @@ GetSelectionValues(Widget widget,
         req.ctx = ctx;
         req.event.time = time;
         ctx->ref_count++;
-        for (i = 0, j = 0; count; count--, i++, j++) {
+        for (i = 0, j = 0; count > 0; count--, i++, j++) {
             if (j >= num_callbacks)
                 j = 0;
 

@@ -1047,7 +1047,6 @@ _XtGetSubresources(Widget w,                    /* Widget "parent" of subobject 
     XrmClass *classes, classes_s[50];
     XrmQuark quark_cache[100];
     XrmQuarkList quark_args;
-    XrmResourceList *table;
     Cardinal count, ntyped_args = num_typed_args;
     XtCacheRef *Resrc = NULL;
 
@@ -1065,6 +1064,8 @@ _XtGetSubresources(Widget w,                    /* Widget "parent" of subobject 
         _XtAllocError(NULL);
     }
     else {
+        XrmResourceList *table;
+
         /* Get full name, class of subobject */
         GetNamesAndClasses(w, names, classes);
         count -= 2;

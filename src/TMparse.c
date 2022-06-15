@@ -1011,6 +1011,7 @@ ParseKeySym(register String str,
               */
              (*str == '(' && *(str + 1) >= '0' && *(str + 1) <= '9')) {
         keySymName = keySymNamebuf;     /* just so we can stackfree it later */
+        keySymName[0] = '\0';
         /* no detail */
         event->event.eventCode = 0L;
         event->event.eventCodeMask = 0L;

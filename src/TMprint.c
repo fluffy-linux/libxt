@@ -870,8 +870,7 @@ _XtPrintEventSeq(register EventSeqPtr eventSeq, Display *dpy)
         modMatch =
             TMGetModifierMatch(_XtGetModifierIndex(&eventSeqs[j]->event));
         PrintEvent(sb, typeMatch, modMatch, dpy);
-        if (j < i)
-            *sb->current++ = ',';
+        *sb->current++ = ',';
     }
     UNLOCK_PROCESS;
     return sb->start;

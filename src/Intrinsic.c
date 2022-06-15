@@ -1293,8 +1293,7 @@ FillInLangSubs(Substitution subs, XtPerDisplay pd)
     char **rest;
     char *ch;
 
-    if (pd->language == NULL ||
-        (pd->language != NULL && pd->language[0] == '\0')) {
+    if (pd->language == NULL || pd->language[0] == '\0') {
         subs[0].substitution = subs[1].substitution =
             subs[2].substitution = subs[3].substitution = NULL;
         return;
@@ -1302,7 +1301,7 @@ FillInLangSubs(Substitution subs, XtPerDisplay pd)
 
     string = ExtractLocaleName(pd->language);
 
-    if (string == NULL || (string != NULL && string[0] == '\0')) {
+    if (string == NULL || string[0] == '\0') {
         subs[0].substitution = subs[1].substitution =
             subs[2].substitution = subs[3].substitution = NULL;
         return;
