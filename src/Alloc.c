@@ -145,7 +145,9 @@ XtAsprintf(_XtString *new_string, _Xconst char *_X_RESTRICT_KYWD format, ...)
 
     *new_string = XtMalloc((Cardinal) len + 1); /* snprintf doesn't count trailing '\0' */
     if ((size_t) len < sizeof(buf)) {
-        strncpy(*new_string, buf, (size_t) len);
+        if ((size_t) len > 0) {
+            memcpy(*new_string, buf, (size_t) len);
+        }
         (*new_string)[len] = '\0';
     }
     else {

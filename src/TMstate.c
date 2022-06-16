@@ -1799,6 +1799,7 @@ MergeTranslations(Widget widget,
         bindings = NULL;
     }
     switch (operation) {
+    default:
     case XtTableReplace:
         newTable = bindPair[0].xlations = xlations;
         bindPair[0].bindings = bindings;
