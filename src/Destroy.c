@@ -195,11 +195,10 @@ Phase2Destroy(register Widget widget)
 static Boolean
 IsDescendant(Widget widget, const Widget root)
 {
-    while ((widget = XtParent(widget)) != root) {
-        if (widget == NULL)
-            return False;
+    while (widget != NULL && (widget = XtParent(widget)) != root) {
+        ;
     }
-    return True;
+    return (widget != NULL) ? True : False;
 }
 
 static void
