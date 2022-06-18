@@ -87,7 +87,7 @@ XtRemoveBlockHook(XtBlockHookId id)
 }
 
 static void
-DeleteShellFromHookObj(Widget shell,
+DeleteShellFromHookObj(const Widget shell,
                        XtPointer closure,
                        XtPointer call_data _X_UNUSED)
 {

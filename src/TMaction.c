@@ -102,7 +102,6 @@ CompileActionTable(register RConst struct _XtActionsRec *actions, register Cardi
 {
     register CompiledActionTable cActions;
     register int i;
-    CompiledAction hold;
     CompiledActionTable cTableHold;
     XrmQuark (*func) (_Xconst char *);
 
@@ -130,6 +129,7 @@ CompileActionTable(register RConst struct _XtActionsRec *actions, register Cardi
 
     /* Insertion sort.  Whatever sort is used, it must be stable. */
     for (i = 1; (Cardinal) i <= count - 1; i++) {
+        CompiledAction hold;
         register Cardinal j;
 
         hold = cActions[i];

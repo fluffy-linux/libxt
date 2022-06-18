@@ -1610,6 +1610,7 @@ GetSelectionValue(Widget widget,
         RequestRec req;
 
         ctx->req = &req;
+        memset(&req, 0, sizeof(req));
         req.ctx = ctx;
         req.event.time = time;
         ctx->ref_count++;
@@ -2031,6 +2032,9 @@ static void
 CleanupRequest(Display *dpy, QueuedRequestInfo qi, Atom sel)
 {
     int i, j, n;
+
+    if (qi == NULL)
+        return;
 
     i = 0;
 

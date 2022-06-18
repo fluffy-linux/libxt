@@ -620,7 +620,7 @@ _get_last_part(char *remainder, char **part)
         *part = XtNewString(tight);
         return ('.');
     }
-    if ((tight == NULL) || (loose && (strcoll(tight, loose) < 0))) {
+    if ((tight == NULL) || (strcoll(tight, loose) < 0)) {
         *loose++ = '\0';
         *part = XtNewString(loose);
         return ('*');

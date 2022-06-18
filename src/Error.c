@@ -241,7 +241,7 @@ DefaultMsg(String name,
            String class,
            String defaultp,
            String *params,
-           Cardinal *num_params,
+           const Cardinal *num_params,
            Bool error,
            void (*fn) (_Xconst _XtString))
 {

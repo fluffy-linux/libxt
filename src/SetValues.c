@@ -201,7 +201,6 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
     double oldcCache[20], reqcCache[20];
     Cardinal widgetSize, constraintSize;
     Boolean redisplay, cleared_rect_obj = False;
-    XtGeometryResult result;
     XtWidgetGeometry geoReq, geoReply;
     WidgetClass wc;
     ConstraintWidgetClass cwc = NULL;
@@ -324,6 +323,8 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
         }
 
         if (geoReq.request_mode != 0) {
+            XtGeometryResult result;
+
             /* Pass on any requests for unchanged geometry values */
             if (geoReq.request_mode !=
                 (CWX | CWY | CWWidth | CWHeight | CWBorderWidth)) {

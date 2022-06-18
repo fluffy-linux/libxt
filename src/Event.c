@@ -105,39 +105,42 @@ typedef struct _XtEventRecExt {
 EventMask
 XtBuildEventMask(Widget widget)
 {
-    XtEventTable ev;
     EventMask mask = 0L;
 
-    WIDGET_TO_APPCON(widget);
+    if (widget != NULL) {
+        XtEventTable ev;
 
-    LOCK_APP(app);
-    for (ev = widget->core.event_table; ev != NULL; ev = ev->next) {
-        if (!ev->select)
-            continue;
+        WIDGET_TO_APPCON(widget);
 
-        if (!ev->has_type_specifier)
-            mask |= ev->mask;
-        else {
-            if (EXT_TYPE(ev) < LASTEvent) {
-                Cardinal i;
+        LOCK_APP(app);
+        for (ev = widget->core.event_table; ev != NULL; ev = ev->next) {
+            if (!ev->select)
+                continue;
 
-                for (i = 0; i < ev->mask; i++)
-                    if (EXT_SELECT_DATA(ev, i))
-                        mask |= *(EventMask *) EXT_SELECT_DATA(ev, i);
+            if (!ev->has_type_specifier)
+                mask |= ev->mask;
+            else {
+                if (EXT_TYPE(ev) < LASTEvent) {
+                    Cardinal i;
+
+                    for (i = 0; i < ev->mask; i++)
+                        if (EXT_SELECT_DATA(ev, i))
+                            mask |= *(EventMask *) EXT_SELECT_DATA(ev, i);
+                }
             }
         }
-    }
-    LOCK_PROCESS;
-    if (widget->core.widget_class->core_class.expose != NULL)
-        mask |= ExposureMask;
-    if (widget->core.widget_class->core_class.visible_interest)
-        mask |= VisibilityChangeMask;
-    UNLOCK_PROCESS;
-    if (widget->core.tm.translations)
-        mask |= widget->core.tm.translations->eventMask;
+        LOCK_PROCESS;
+        if (widget->core.widget_class->core_class.expose != NULL)
+            mask |= ExposureMask;
+        if (widget->core.widget_class->core_class.visible_interest)
+            mask |= VisibilityChangeMask;
+        UNLOCK_PROCESS;
+        if (widget->core.tm.translations)
+            mask |= widget->core.tm.translations->eventMask;
 
-    mask = mask & ~NonMaskableMask;
-    UNLOCK_APP(app);
+        mask = mask & ~NonMaskableMask;
+        UNLOCK_APP(app);
+    }
     return mask;
 }
 
@@ -180,8 +183,8 @@ RemoveEventHandler(Widget widget,
                    int type,
                    Boolean has_type_specifier,
                    Boolean other,
-                   XtEventHandler proc,
-                   XtPointer closure,
+                   const XtEventHandler proc,
+                   const XtPointer closure,
                    Boolean raw)
 {
     XtEventRec *p, **pp;

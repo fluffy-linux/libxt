@@ -144,7 +144,7 @@ static SignalEventRec *freeSignalRecs;
 #endif
 
 static void
-AdjustHowLong(unsigned long *howlong, struct timeval *start_time)
+AdjustHowLong(unsigned long *howlong, const struct timeval *start_time)
 {
     struct timeval new_time, time_spent, lstart_time;
 
@@ -332,7 +332,7 @@ InitFds(XtAppContext app,
 static void
 AdjustTimes(XtAppContext app,
             Boolean block,
-            unsigned long *howlong,
+            const unsigned long *howlong,
             Boolean ignoreTimers,
             wait_times_ptr_t wt)
 {

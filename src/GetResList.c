@@ -131,7 +131,7 @@ XtGetResourceList(WidgetClass widget_class,
 }
 
 static Boolean
-ClassIsSubclassOf(WidgetClass class, WidgetClass superclass)
+ClassIsSubclassOf(WidgetClass class, const WidgetClass superclass)
 {
     for (; class != NULL; class = class->core_class.superclass) {
         if (class == superclass)

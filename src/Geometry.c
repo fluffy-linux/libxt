@@ -539,6 +539,7 @@ XtMakeResizeRequest(Widget widget,
     WIDGET_TO_APPCON(widget);
 
     LOCK_APP(app);
+    memset(&request, 0, sizeof(request));
     request.request_mode = CWWidth | CWHeight;
     request.width = (Dimension) width;
     request.height = (Dimension) height;

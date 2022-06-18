@@ -208,7 +208,7 @@ XtDisplayStringConversionWarning(Display *dpy,
                 report_it = *(Boolean *) value.addr ? Report : Ignore;
             else if (rep_type == _XtQString) {
                 XrmValue toVal;
-                Boolean report;
+                Boolean report = False;
 
                 toVal.addr = (XPointer) &report;
                 toVal.size = sizeof(Boolean);

@@ -139,7 +139,7 @@ AddToAppContext(Display *d, XtAppContext app)
 }
 
 static void
-XtDeleteFromAppContext(Display *d, register XtAppContext app)
+XtDeleteFromAppContext(const Display *d, register XtAppContext app)
 {
     register int i;
 

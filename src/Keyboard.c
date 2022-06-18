@@ -346,11 +346,7 @@ FindKeyDestination(Widget widget,
                         device->grabType = XtPseudoPassiveServerGrab;
                         pdi->activatingKey = (KeyCode) event->keycode;
                         device->grab = *grab;
-
-                        if (grab)
-                            dspWidget = grab->widget;
-                        else
-                            dspWidget = focusWidget;
+                        dspWidget = grab->widget;
                     }
                 }
             }
