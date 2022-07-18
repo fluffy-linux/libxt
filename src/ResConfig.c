@@ -288,7 +288,7 @@ _set_resource_values(Widget w, char *resource, char *value, char *last_part)
  *      remainder       the part of the resource string left over
  *      resource        the resource string to be matched
  *      value           the value to be set
- *      last_token      the last * or . before the final resoruce part
+ *      last_token      the last * or . before the final resource part
  *      last_part       the last resource part (e.g. *background)
  *
  * RETURN VALUES: void
@@ -347,7 +347,7 @@ _apply_values_to_children(Widget w,
  *      remainder       the remaining part of the resource string
  *      resource        the resource string to be matched
  *      value           the value to be applied
- *      last_token      the last * or . before the final resoruce part
+ *      last_token      the last * or . before the final resource part
  *      last_part       the last resource part (e.g. *background)
  *
  * RETURN VALUES: none
@@ -483,7 +483,7 @@ _match_resource_to_widget(Widget w, char *part)
  *      remainder       the part of the resource string left over
  *      resource        the resource string to be matched
  *      value           the value to be set
- *      last_token      the last * or . before the final resoruce part
+ *      last_token      the last * or . before the final resource part
  *      last_part       the last resource part (e.g. *background)
  *
  * RETURN VALUES: none

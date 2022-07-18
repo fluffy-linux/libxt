@@ -1345,7 +1345,7 @@ FillInLangSubs(Substitution subs, XtPerDisplay pd)
 
 /*
  * default path used if environment variable XFILESEARCHPATH
- * is not defined.  Also substitued for %D.
+ * is not defined.  Also substituted for %D.
  * The exact value should be documented in the implementation
  * notes for any Xt implementation.
  */
