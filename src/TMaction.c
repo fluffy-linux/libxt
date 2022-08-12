@@ -471,8 +471,7 @@ EnterBindCache(Widget w,
         }
         _XtGlobalTM.bindCacheTbl[_XtGlobalTM.numBindCache++] = bindCache;
 #endif                          /* TRACE_TM */
-        XtMemmove((XtPointer) &bindCache->procs[0],
-                  (XtPointer) procs, procsSize);
+        memcpy(&bindCache->procs[0], procs, procsSize);
     }
     UNLOCK_PROCESS;
     return &bindCache->procs[0];

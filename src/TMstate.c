@@ -140,7 +140,7 @@ GetBranchHead(TMParseStateTree parseTree,
             TMBranchHead oldBranchHeadTbl = parseTree->branchHeadTbl;
 
             parseTree->branchHeadTbl = (TMBranchHead) __XtMalloc(newSize);
-            XtMemmove(parseTree->branchHeadTbl, oldBranchHeadTbl, newSize);
+            memcpy(parseTree->branchHeadTbl, oldBranchHeadTbl, newSize);
             parseTree->isStackBranchHeads = False;
         }
         else {
@@ -195,7 +195,7 @@ _XtGetQuarkIndex(TMParseStateTree parseTree, XrmQuark quark)
                 XrmQuark *oldquarkTbl = parseTree->quarkTbl;
 
                 parseTree->quarkTbl = (XrmQuark *) __XtMalloc(newSize);
-                XtMemmove(parseTree->quarkTbl, oldquarkTbl, newSize);
+                memcpy(parseTree->quarkTbl, oldquarkTbl, newSize);
                 parseTree->isStackQuarks = False;
             }
             else {
@@ -242,8 +242,8 @@ GetComplexBranchIndex(TMParseStateTree parseTree,
             StatePtr *oldcomplexBranchHeadTbl = parseTree->complexBranchHeadTbl;
 
             parseTree->complexBranchHeadTbl = (StatePtr *) __XtMalloc(newSize);
-            XtMemmove(parseTree->complexBranchHeadTbl,
-                      oldcomplexBranchHeadTbl, newSize);
+            memcpy(parseTree->complexBranchHeadTbl,
+                   oldcomplexBranchHeadTbl, newSize);
             parseTree->isStackComplexBranchHeads = False;
         }
         else {
@@ -1421,8 +1421,8 @@ _XtParseTreeToStateTree(TMParseStateTree parseTree)
             (unsigned) (parseTree->numComplexBranchHeads * sizeof(StatePtr));
         complexTree->complexBranchHeadTbl = (StatePtr *)
             __XtMalloc(tableSize);
-        XtMemmove(complexTree->complexBranchHeadTbl,
-                  parseTree->complexBranchHeadTbl, tableSize);
+        memcpy(complexTree->complexBranchHeadTbl,
+               parseTree->complexBranchHeadTbl, tableSize);
         complexTree->numComplexBranchHeads = parseTree->numComplexBranchHeads;
         simpleTree = (TMSimpleStateTree) complexTree;
     }
@@ -1436,14 +1436,13 @@ _XtParseTreeToStateTree(TMParseStateTree parseTree)
 
     tableSize =
         (unsigned) (parseTree->numBranchHeads * sizeof(TMBranchHeadRec));
-    simpleTree->branchHeadTbl = (TMBranchHead)
-        __XtMalloc(tableSize);
-    XtMemmove(simpleTree->branchHeadTbl, parseTree->branchHeadTbl, tableSize);
+    simpleTree->branchHeadTbl = (TMBranchHead) __XtMalloc(tableSize);
+    memcpy(simpleTree->branchHeadTbl, parseTree->branchHeadTbl, tableSize);
     simpleTree->numBranchHeads = parseTree->numBranchHeads;
 
     tableSize = (unsigned) (parseTree->numQuarks * sizeof(XrmQuark));
     simpleTree->quarkTbl = (XrmQuark *) __XtMalloc(tableSize);
-    XtMemmove(simpleTree->quarkTbl, parseTree->quarkTbl, tableSize);
+    memcpy(simpleTree->quarkTbl, parseTree->quarkTbl, tableSize);
     simpleTree->numQuarks = parseTree->numQuarks;
 
     return (TMStateTree) simpleTree;
@@ -1883,8 +1882,8 @@ MakeBindData(TMComplexBindProcs bindings,
         if (oldBindData && oldBindData->simple.isComplex)
             cBindData->accel_context =
                 ((TMComplexBindData) oldBindData)->accel_context;
-        XtMemmove((char *) &cBindData->bindTbl[0], (char *) bindings,
-                  numBindings * sizeof(TMComplexBindProcsRec));
+        memcpy(&cBindData->bindTbl[0], bindings,
+               numBindings * sizeof(TMComplexBindProcsRec));
     }
     return bindData;
 }
@@ -2074,9 +2073,9 @@ _XtGetTranslationValue(Widget w)
         aXlations->hasBindings = True;
         aXlations->xlations = xlations;
         aXlations->next = NULL;
-        XtMemmove((char *) &aXlations->bindTbl[0],
-                  (char *) &cBindData->bindTbl[0],
-                  numBindings * sizeof(TMComplexBindProcsRec));
+        memcpy(&aXlations->bindTbl[0],
+               &cBindData->bindTbl[0],
+               numBindings * sizeof(TMComplexBindProcsRec));
         return (XtTranslations) aXlations;
     }
 }
