@@ -672,7 +672,7 @@ _MergeOptionTables(const XrmOptionDescRec *src1,
         __XtMalloc((Cardinal)
                    (sizeof(XrmOptionDescRec) * (num_src1 + num_src2)));
 
-    (void) memmove(table, src1, sizeof(XrmOptionDescRec) * num_src1);
+    (void) memcpy(table, src1, sizeof(XrmOptionDescRec) * num_src1);
     if (num_src2 == 0) {
         *num_dst = num_src1;
         return;
@@ -748,7 +748,7 @@ _GetResource(Display *dpy,
             if (Qtype == _XtQString)
                 *(String *) value->addr = db_value.addr;
             else
-                (void) memmove(value->addr, db_value.addr, value->size);
+                (void) memcpy(value->addr, db_value.addr, value->size);
             return True;
         }
         else {
@@ -788,7 +788,7 @@ _XtPreparseCommandLine(XrmOptionDescRec *urlist,
 
     targv = (_XtString *)
         __XtMalloc((Cardinal) (sizeof(_XtString *) * (size_t) argc));
-    (void) memmove(targv, argv, sizeof(char *) * (size_t) argc);
+    (void) memcpy(targv, argv, sizeof(char *) * (size_t) argc);
     _MergeOptionTables(opTable, XtNumber(opTable), urlist, num_urs,
                        &options, &num_options);
     name_list[0] = class_list[0] = XrmPermStringToQuark(".");
@@ -931,7 +931,7 @@ _XtDisplayInitialize(Display *dpy,
                         sizeof(XrmHashTable));
         if (!(search_list = (XrmHashTable *) ALLOCATE_LOCAL(size)))
             _XtAllocError(NULL);
-        (void) memmove((char *) search_list, (char *) old, (size >> 1));
+        (void) memcpy(search_list, old, (size >> 1));
         DEALLOCATE_LOCAL(old);
     }
 

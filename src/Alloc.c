@@ -389,7 +389,7 @@ _XtRealloc(char *ptr, unsigned size, const char *file, int line)
 
         if (copysize > size)
             copysize = size;
-        memmove(newptr, ptr, copysize);
+        memcpy(newptr, ptr, copysize);
         _XtFree(ptr);
     }
     UNLOCK_PROCESS;

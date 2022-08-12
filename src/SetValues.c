@@ -224,7 +224,7 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
     UNLOCK_PROCESS;
     oldw = (Widget) XtStackAlloc(widgetSize, oldwCache);
     reqw = (Widget) XtStackAlloc(widgetSize, reqwCache);
-    (void) memmove((char *) oldw, (char *) w, (size_t) widgetSize);
+    (void) memcpy(oldw, w, (size_t) widgetSize);
 
     /* Set resource values */
 
@@ -233,7 +233,7 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
               wc->core_class.num_resources, args, num_args);
     UNLOCK_PROCESS;
 
-    (void) memmove((char *) reqw, (char *) w, (size_t) widgetSize);
+    (void) memcpy(reqw, w, (size_t) widgetSize);
 
     hasConstraints = (XtParent(w) != NULL && !XtIsShell(w) &&
                       XtIsConstraint(XtParent(w)));
@@ -257,8 +257,8 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
         /* Allocate and copy current constraints into oldw */
         oldw->core.constraints = XtStackAlloc(constraintSize, oldcCache);
         reqw->core.constraints = XtStackAlloc(constraintSize, reqcCache);
-        (void) memmove((char *) oldw->core.constraints,
-                       (char *) w->core.constraints, (size_t) constraintSize);
+        (void) memcpy(oldw->core.constraints,
+                      w->core.constraints, (size_t) constraintSize);
 
         /* Set constraint values */
         LOCK_PROCESS;
@@ -266,8 +266,8 @@ XtSetValues(register Widget w, ArgList args, Cardinal num_args)
                   (XrmResourceList *) (cwc->constraint_class.resources),
                   cwc->constraint_class.num_resources, args, num_args);
         UNLOCK_PROCESS;
-        (void) memmove((char *) reqw->core.constraints,
-                       (char *) w->core.constraints, (size_t) constraintSize);
+        (void) memcpy(reqw->core.constraints,
+                      w->core.constraints, (size_t) constraintSize);
     }
 
     /* Inform widget of changes, then inform parent of changes */

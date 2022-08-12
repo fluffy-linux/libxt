@@ -403,7 +403,7 @@ CacheEnter(Heap *heap,
     else {
         p->from_is_value = False;
         p->from.addr = (XPointer) _XtHeapAlloc(heap, from->size);
-        (void) memmove((char *) p->from.addr, (char *) from->addr, from->size);
+        (void) memcpy(p->from.addr, (char *) from->addr, from->size);
     }
     p->num_args = (unsigned short) num_args;
     if (num_args && args) {
@@ -428,7 +428,7 @@ CacheEnter(Heap *heap,
     else {
         p->to_is_value = False;
         p->to.addr = (XPointer) _XtHeapAlloc(heap, to->size);
-        (void) memmove((char *) p->to.addr, (char *) to->addr, to->size);
+        (void) memcpy(p->to.addr, (char *) to->addr, to->size);
     }
     UNLOCK_PROCESS;
     return p;

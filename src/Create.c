@@ -411,7 +411,7 @@ xtCreate(String name,
 
     wsize = widget_class->core_class.widget_size;
     req_widget = (Widget) XtStackAlloc(wsize, widget_cache);
-    (void) memmove((char *) req_widget, (char *) widget, (size_t) wsize);
+    (void) memcpy(req_widget, (char *) widget, (size_t) wsize);
     CallInitialize(XtClass(widget), req_widget, widget, args, num_args);
     if (parent_constraint_class != NULL) {
         double constraint_cache[20];
@@ -420,7 +420,7 @@ xtCreate(String name,
         csize = parent_constraint_class->constraint_class.constraint_size;
         if (csize) {
             req_constraints = XtStackAlloc(csize, constraint_cache);
-            (void) memmove((char *) req_constraints, widget->core.constraints,
+            (void) memcpy(req_constraints, widget->core.constraints,
                            (size_t) csize);
             req_widget->core.constraints = req_constraints;
         }
@@ -782,7 +782,7 @@ _XtCreateHookObj(Screen *screen)
     CompileCallbacks(hookobj);
     wsize = hookObjectClass->core_class.widget_size;
     req_widget = (Widget) XtStackAlloc(wsize, widget_cache);
-    (void) memmove((char *) req_widget, (char *) hookobj, (size_t) wsize);
+    (void) memcpy(req_widget, (char *) hookobj, (size_t) wsize);
     CallInitialize(hookObjectClass, req_widget, hookobj,
                    (ArgList) NULL, (Cardinal) 0);
     XtStackFree((XtPointer) req_widget, widget_cache);

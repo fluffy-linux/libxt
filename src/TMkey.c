@@ -740,8 +740,7 @@ XtKeysymToKeycodeList(Display *dpy,
                 maxcodes += KEYCODE_ARRAY_SIZE;
                 keycodes = (KeyCode *) __XtMalloc(maxcodes * sizeof(KeyCode));
                 if (ncodes) {
-                    (void) memmove((char *) keycodes, (char *) old,
-                                   ncodes * sizeof(KeyCode));
+                    (void) memcpy(keycodes, old, ncodes * sizeof(KeyCode));
                     XtFree((char *) old);
                 }
                 codeP = &keycodes[ncodes];

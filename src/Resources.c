@@ -133,7 +133,7 @@ _XtCopyFromArg(XtArgVal src, char *dst, register unsigned int size)
         else
             p = (char *) &src;
 
-        (void) memmove(dst, p, (size_t) size);
+        (void) memcpy(dst, p, (size_t) size);
     }
 }                               /* _XtCopyFromArg */
 
@@ -157,7 +157,7 @@ _XtCopyToArg(char *src, XtArgVal *dst, register unsigned int size)
         } u;
 
         if (size <= sizeof(XtArgVal)) {
-            (void) memmove((char *) &u, (char *) src, (size_t) size);
+            (void) memcpy(&u, src, (size_t) size);
             if (size == sizeof(long))
                 *dst = (XtArgVal) u.longval;
 #ifdef LONG64
@@ -207,7 +207,7 @@ CopyToArg(char *src, XtArgVal *dst, register unsigned int size)
         } u;
 
         if (size <= sizeof(XtArgVal)) {
-            (void) memmove((char *) &u, (char *) src, (size_t) size);
+            (void) memcpy(&u, src, (size_t) size);
             if (size == sizeof(long))
                 *dst = (XtArgVal) u.longval;
 #ifdef LONG64
@@ -925,8 +925,8 @@ GetResources(Widget widget,             /* Widget resources are associated with 
             __XtMalloc((Cardinal)
                        (sizeof(XtCacheRef) * (size_t) (cache_ref_size + 1)));
 
-        (void) memmove(refs, cache_ref,
-                       sizeof(XtCacheRef) * (size_t) cache_ref_size);
+        (void) memcpy(refs, cache_ref,
+                      sizeof(XtCacheRef) * (size_t) cache_ref_size);
         refs[cache_ref_size] = NULL;
         return refs;
     }
