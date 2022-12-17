@@ -138,7 +138,7 @@ fi
 
 # --enable-unit-tests
 XORG_ENABLE_UNIT_TESTS
-XORG_WITH_GLIB([2.16])
+XORG_WITH_GLIB([2.40])
 XORG_MEMORY_CHECK_FLAGS
 
 # Replaces XFileSearchPathDefault from Imake configs

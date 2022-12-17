@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2011, 2022, Oracle and/or its affiliates.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a
  * copy of this software and associated documentation files (the "Software"),
@@ -75,10 +75,10 @@ static void test_XtAsprintf_short(void)
     snlen = snprintf(snbuf, sizeof(snbuf), "%s: %d\n", program_name, r);
     aslen = XtAsprintf(&asbuf, "%s: %d\n", program_name, r);
 
-    g_assert(asbuf != NULL);
-    g_assert(snlen == aslen);
-    g_assert(strcmp(snbuf, asbuf) == 0);
-    g_assert(asbuf[aslen] == '\0');
+    g_assert_nonnull(asbuf);
+    g_assert_cmpint(snlen, ==, aslen);
+    g_assert_cmpstr(snbuf, ==, asbuf);
+    g_assert_cmpint(asbuf[aslen], ==, '\0');
 }
 
 /* Test a string long enough to be past the 256 character limit that
@@ -92,10 +92,10 @@ static void test_XtAsprintf_long(void)
 
     aslen = XtAsprintf(&asbuf, "%.*s", r2, test_chars + r1);
 
-    g_assert(asbuf != NULL);
-    g_assert(aslen == r2);
-    g_assert(strncmp(asbuf, test_chars + r1, r2) == 0);
-    g_assert(asbuf[aslen] == '\0');
+    g_assert_nonnull(asbuf);
+    g_assert_cmpint(aslen, ==, r2);
+    g_assert_cmpint(strncmp(asbuf, test_chars + r1, r2), ==, 0);
+    g_assert_cmpint(asbuf[aslen], ==, '\0');
 }
 
 int main(int argc, char** argv)
