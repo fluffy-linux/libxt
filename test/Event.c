@@ -57,6 +57,9 @@ static void test_XtAppMainLoop_34715(void)
     XtAppContext app;
     struct sigaction sa;
 
+    g_test_bug_base("https://bugzilla.freedesktop.org/show_bug.cgi?id=");
+    g_test_bug("34715");
+
     XtToolkitInitialize();
     app = XtCreateApplicationContext();
     XtAppAddTimeOut(app, 1000, _Tick, app);
@@ -83,7 +86,7 @@ static void test_XtAppMainLoop_34715(void)
 int main(int argc, char** argv)
 {
     g_test_init(&argc, &argv, NULL);
-    g_test_bug_base("https://bugzilla.freedesktop.org/show_bug.cgi?id=");
+    g_test_bug_base("https://gitlab.freedesktop.org/xorg/lib/libxt/-/issues/");
 
     g_test_add_func("/Event/XtAppMainLoop/34715", test_XtAppMainLoop_34715);
 

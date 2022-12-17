@@ -103,7 +103,7 @@ int main(int argc, char** argv)
     program_name = argv[0];
 
     g_test_init(&argc, &argv, NULL);
-    g_test_bug_base("https://bugzilla.freedesktop.org/show_bug.cgi?id=");
+    g_test_bug_base("https://gitlab.freedesktop.org/xorg/lib/libxt/-/issues/");
 
     g_test_add_func("/Alloc/XtAsprintf/short", test_XtAsprintf_short);
     g_test_add_func("/Alloc/XtAsprintf/long", test_XtAsprintf_long);
