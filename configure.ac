@@ -105,7 +105,7 @@ esac
 # Link with winsock if mingw target
 case $host_os in
 	*mingw*)
-		AC_HAVE_LIBRARY(ws2_32)
+		AC_CHECK_LIB([ws2_32],[main])
 	;;
 	*)
 	;;
