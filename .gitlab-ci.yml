@@ -100,3 +100,8 @@ build:
     - make check
     - make distcheck
     - popd > /dev/null
+  artifacts:
+    when: always
+    reports:
+    paths:
+      - _builddir/test/*.log
