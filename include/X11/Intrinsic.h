@@ -1864,6 +1864,12 @@ extern char *XtRealloc(
     Cardinal 		/* num */
 );
 
+extern void *XtReallocArray(
+    void * 		/* ptr */,
+    Cardinal 		/* num */,
+    Cardinal 		/* size */
+);
+
 extern void XtFree(
     char*		/* ptr */
 );
@@ -1892,6 +1898,14 @@ extern char *_XtRealloc( /* implementation-private */
     int		/* line */
 );
 
+extern char *_XtReallocArray( /* implementation-private */
+    char *	/* ptr */,
+    Cardinal	/* num */,
+    Cardinal    /* size */,
+    const char */* file */,
+    int		/* line */
+);
+
 extern char *_XtCalloc( /* implementation-private */
     Cardinal	/* num */,
     Cardinal 	/* size */,
@@ -1911,8 +1925,14 @@ extern void _XtPrintMemory( /* implementation-private */
 
 #define XtMalloc(size) _XtMalloc(size, __FILE__, __LINE__)
 #define XtRealloc(ptr,size) _XtRealloc(ptr, size, __FILE__, __LINE__)
+#define XtMallocArray(num,size) _XtReallocArray(NULL, num, size, __FILE__, __LINE__)
+#define XtReallocArray(ptr,num,size) _XtReallocArray(ptr, num, size, __FILE__, __LINE__)
 #define XtCalloc(num,size) _XtCalloc(num, size, __FILE__, __LINE__)
 #define XtFree(ptr) _XtFree(ptr)
+
+#else
+
+#define XtMallocArray(num,size) XtReallocArray(NULL, num, size)
 
 #endif /* ifdef XTTRACEMEMORY */
 
