@@ -629,11 +629,9 @@ popupPostProc(Widget w)
 {
     Widget parent = XtParent(w);
 
-    parent->core.popup_list =
-        (WidgetList) XtRealloc((char *) parent->core.popup_list,
-                               (Cardinal) ((unsigned)
-                                           (parent->core.num_popups +
-                                            1) * sizeof(Widget)));
+    parent->core.popup_list = XtReallocArray(parent->core.popup_list,
+                                             (parent->core.num_popups + 1),
+                                             (Cardinal) sizeof(Widget));
     parent->core.popup_list[parent->core.num_popups++] = w;
 }
 

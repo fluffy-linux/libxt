@@ -247,10 +247,8 @@ CompositeInsertChild(Widget w)
         /* Allocate more space */
         cw->composite.num_slots += (cw->composite.num_slots / 2) + 2;
         cw->composite.children = children =
-            (WidgetList) XtRealloc((XtPointer) children,
-                                   (Cardinal) ((unsigned)
-                                               (cw->composite.num_slots) *
-                                               sizeof(Widget)));
+            XtReallocArray(children, cw->composite.num_slots,
+                           (Cardinal) sizeof(Widget));
     }
     /* Ripple children up one space from "position" */
     for (i = cw->composite.num_children; i > position; i--) {

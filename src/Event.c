@@ -1780,10 +1780,9 @@ XtRegisterExtensionSelector(Display *dpy,
         }
     }
     pd->ext_select_count++;
-    pd->ext_select_list =
-        (ExtSelectRec *) XtRealloc((char *) pd->ext_select_list,
-                                   (Cardinal) ((size_t) pd->ext_select_count *
-                                               sizeof(ExtSelectRec)));
+    pd->ext_select_list = XtReallocArray(pd->ext_select_list,
+                                         (Cardinal) pd->ext_select_count,
+                                         (Cardinal) sizeof(ExtSelectRec));
     for (i = pd->ext_select_count - 1; i > 0; i--) {
         if (pd->ext_select_list[i - 1].min > min_event_type) {
             pd->ext_select_list[i] = pd->ext_select_list[i - 1];

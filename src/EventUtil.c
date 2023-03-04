@@ -160,9 +160,8 @@ _XtFillAncestorList(Widget **listPtr,
             /* This should rarely happen, but if it does it'll probably
                happen again, so grow the ancestor list */
             *maxElemsPtr += CACHESIZE;
-            trace = (Widget *) XtRealloc((char *) trace,
-                                         (Cardinal) (sizeof(Widget) *
-                                                     (size_t) (*maxElemsPtr)));
+            trace = XtReallocArray(trace, (Cardinal) *maxElemsPtr,
+                                   (Cardinal) sizeof(Widget));
         }
         trace[i] = w;
     }

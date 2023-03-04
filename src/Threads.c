@@ -239,9 +239,9 @@ YieldAppLock(XtAppContext app,
             unsigned ii;
 
             app_lock->stack.st = (struct _Tstack *)
-                XtRealloc((char *) app_lock->stack.st,
-                          (Cardinal) ((app_lock->stack.size +
-                                       STACK_INCR) * sizeof(struct _Tstack)));
+                XtReallocArray(app_lock->stack.st,
+                               (Cardinal) (app_lock->stack.size + STACK_INCR),
+                               (Cardinal) sizeof(struct _Tstack));
             ii = app_lock->stack.size;
             app_lock->stack.size += STACK_INCR;
             for (; ii < app_lock->stack.size; ii++) {

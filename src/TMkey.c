@@ -502,9 +502,10 @@ _XtBuildKeysymTables(Display *dpy, register XtPerDisplay pd)
                     if (keysym != 0 && keysym != tempKeysym) {
                         if (tempCount == maxCount) {
                             maxCount += KeysymTableSize;
-                            pd->modKeysyms = (KeySym *) XtRealloc((char *) pd->
-                                                                  modKeysyms,
-                                                                  (unsigned) ((size_t) maxCount * sizeof(KeySym)));
+                            pd->modKeysyms =
+                                XtReallocArray(pd->modKeysyms,
+                                               (Cardinal) maxCount,
+                                               (Cardinal) sizeof(KeySym));
                         }
                         pd->modKeysyms[tempCount++] = keysym;
                         table[i].count++;

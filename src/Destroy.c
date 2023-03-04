@@ -371,11 +371,9 @@ XtDestroyWidget(Widget widget)
 
     if (app->destroy_count == app->destroy_list_size) {
         app->destroy_list_size += 10;
-        app->destroy_list = (DestroyRec *)
-            XtRealloc((char *) app->destroy_list,
-                      (Cardinal) (sizeof(DestroyRec) *
-                                  (size_t) app->destroy_list_size)
-            );
+        app->destroy_list = XtReallocArray(app->destroy_list,
+                                           (Cardinal) app->destroy_list_size,
+                                           (Cardinal) sizeof(DestroyRec));
     }
     dr = app->destroy_list + app->destroy_count++;
     dr->dispatch_level = app->dispatch_level;

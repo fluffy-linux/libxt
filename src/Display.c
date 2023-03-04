@@ -121,9 +121,9 @@ AddToAppContext(Display *d, XtAppContext app)
 
     if (app->count >= app->max) {
         app->max = (short) (app->max + DISPLAYS_TO_ADD);
-        app->list = (Display **) XtRealloc((char *) app->list,
-                                           (Cardinal) (((size_t) app->max) *
-                                                       sizeof(Display *)));
+        app->list = XtReallocArray(app->list,
+                                   (Cardinal) app->max,
+                                   (Cardinal) sizeof(Display *));
     }
 
     app->list[app->count++] = d;
@@ -550,10 +550,9 @@ XtDestroyApplicationContext(XtAppContext app)
         app->being_destroyed = TRUE;
         LOCK_PROCESS;
         _XtAppDestroyCount++;
-        appDestroyList =
-            (XtAppContext *) XtRealloc((char *) appDestroyList,
-                                       (unsigned) ((size_t) _XtAppDestroyCount *
-                                                   sizeof(XtAppContext)));
+        appDestroyList = XtReallocArray(appDestroyList,
+                                        (Cardinal) _XtAppDestroyCount,
+                                        (Cardinal) sizeof(XtAppContext));
         appDestroyList[_XtAppDestroyCount - 1] = app;
         UNLOCK_PROCESS;
         UNLOCK_APP(app);
@@ -739,10 +738,9 @@ XtCloseDisplay(Display *dpy)
     else {
         pd->being_destroyed = TRUE;
         app->dpy_destroy_count++;
-        app->dpy_destroy_list = (Display **)
-            XtRealloc((char *) app->dpy_destroy_list,
-                      (Cardinal) ((size_t) app->dpy_destroy_count *
-                                  sizeof(Display *)));
+        app->dpy_destroy_list = XtReallocArray(app->dpy_destroy_list,
+                                               (Cardinal) app->dpy_destroy_count,
+                                               (Cardinal) sizeof(Display *));
         app->dpy_destroy_list[app->dpy_destroy_count - 1] = dpy;
     }
     UNLOCK_APP(app);

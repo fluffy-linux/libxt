@@ -596,10 +596,9 @@ GetResources(Widget widget,             /* Widget resources are associated with 
                               searchList, (int) searchListSize)) {
         if (searchList == stackSearchList)
             searchList = NULL;
-        searchList = (XrmHashTable *) XtRealloc((char *) searchList,
-                                                (Cardinal) (sizeof(XrmHashTable)
-                                                            * (searchListSize *=
-                                                               2)));
+        searchListSize *= 2;
+        searchList = XtReallocArray(searchList, searchListSize,
+                                    (Cardinal) sizeof(XrmHashTable));
     }
 
     if (persistent_resources)
