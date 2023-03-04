@@ -108,7 +108,7 @@ DeleteDetailFromMask(Mask **ppDetailMask, unsigned short detail)
     if (!pDetailMask) {
         int i;
 
-        pDetailMask = (Mask *) __XtMalloc(sizeof(Mask) * MasksPerDetailMask);
+        pDetailMask = XtMallocArray(MasksPerDetailMask, (Cardinal) sizeof(Mask));
         for (i = MasksPerDetailMask; --i >= 0;)
             pDetailMask[i] = (unsigned long) (~0);
         *ppDetailMask = pDetailMask;
@@ -129,7 +129,7 @@ CopyDetailMask(const Mask *pOriginalDetailMask)
     if (!pOriginalDetailMask)
         return NULL;
 
-    pTempMask = (Mask *) __XtMalloc(sizeof(Mask) * MasksPerDetailMask);
+    pTempMask = XtMallocArray(MasksPerDetailMask, (Cardinal) sizeof(Mask));
 
     for (i = 0; i < MasksPerDetailMask; i++)
         pTempMask[i] = pOriginalDetailMask[i];

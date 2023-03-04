@@ -243,8 +243,7 @@ ManageChildren(WidgetList children,
         unique_children = cache;
     }
     else {
-        unique_children = (WidgetList)
-            __XtMalloc((Cardinal) ((size_t) num_children * sizeof(Widget)));
+        unique_children = XtMallocArray(num_children, (Cardinal) sizeof(Widget));
     }
     num_unique_children = 0;
     for (i = 0; i < num_children; i++) {

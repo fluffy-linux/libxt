@@ -1719,8 +1719,8 @@ XtCvtStringToCommandArgArray(Display *dpy,
             dst++;
     }
 
-    ptr = strarray = (String *)
-        __XtMalloc((Cardinal) ((size_t) (tokens + 1) * sizeof(String)));
+    ptr = strarray = XtMallocArray((Cardinal) tokens + 1,
+                                   (Cardinal) sizeof(String));
     src = dst_str;
     while (--tokens >= 0) {
         *ptr = src;

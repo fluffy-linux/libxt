@@ -3492,8 +3492,8 @@ EditCommand(_XtString str,      /* if not NULL, the sm_client_id */
         count++;
 
     if (want) {
-        s = new = (_XtString *)
-            __XtMalloc((Cardinal) ((size_t) (count + 3) * sizeof(_XtString *)));
+        s = new = XtMallocArray((Cardinal) count + 3,
+                                (Cardinal) sizeof(_XtString *));
         *s = *sarray;
         s++;
         sarray++;
@@ -3508,8 +3508,8 @@ EditCommand(_XtString str,      /* if not NULL, the sm_client_id */
     else {
         if (count < 3)
             return NewStringArray(sarray);
-        s = new = (_XtString *)
-            __XtMalloc((Cardinal) ((size_t) (count - 1) * sizeof(_XtString *)));
+        s = new = XtMallocArray((Cardinal) count - 1,
+                                (Cardinal) sizeof(_XtString *));
         for (; --count >= 0; sarray++) {
             if (strcmp(*sarray, "-xtsessionID") == 0) {
                 sarray++;

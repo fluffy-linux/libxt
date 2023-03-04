@@ -363,8 +363,7 @@ InitAppLock(XtAppContext app)
 #endif
     app_lock->stack.size = STACK_INCR;
     app_lock->stack.sp = -1;
-    app_lock->stack.st =
-        (struct _Tstack *) __XtMalloc(sizeof(struct _Tstack) * STACK_INCR);
+    app_lock->stack.st = XtMallocArray(STACK_INCR, sizeof(struct _Tstack));
     for (ii = 0; ii < STACK_INCR; ii++) {
         app_lock->stack.st[ii].c = xcondition_malloc();
         xcondition_init(app_lock->stack.st[ii].c);

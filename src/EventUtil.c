@@ -146,7 +146,7 @@ _XtFillAncestorList(Widget **listPtr,
 
     /* First time in, allocate the ancestor list */
     if (trace == NULL) {
-        trace = (Widget *) __XtMalloc(CACHESIZE * sizeof(Widget));
+        trace = XtMallocArray(CACHESIZE, (Cardinal) sizeof(Widget));
         *maxElemsPtr = CACHESIZE;
     }
     /* First fill in the ancestor list */

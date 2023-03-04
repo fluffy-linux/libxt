@@ -346,9 +346,8 @@ _XtAppInit(XtAppContext *app_context_return,
     /*
      * Save away argv and argc so we can set the properties later
      */
-    saved_argv = (_XtString *)
-        __XtMalloc((Cardinal)
-                   ((size_t) (*argc_in_out + 1) * sizeof(_XtString)));
+    saved_argv = XtMallocArray((Cardinal) *argc_in_out + 1,
+                               (Cardinal) sizeof(_XtString));
 
     for (i = 0; i < *argc_in_out; i++)
         saved_argv[i] = (*argv_in_out)[i];
@@ -817,9 +816,8 @@ XtGetDisplays(XtAppContext app_context,
 
     LOCK_APP(app_context);
     *num_dpy_return = (Cardinal) app_context->count;
-    *dpy_return = (Display **)
-        __XtMalloc((Cardinal)
-                   ((size_t) app_context->count * sizeof(Display *)));
+    *dpy_return = XtMallocArray((Cardinal) app_context->count,
+                                (Cardinal) sizeof(Display *));
     for (ii = 0; ii < app_context->count; ii++)
         (*dpy_return)[ii] = app_context->list[ii];
     UNLOCK_APP(app_context);

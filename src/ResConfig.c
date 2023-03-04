@@ -781,8 +781,7 @@ _locate_children(Widget parent, Widget **children)
         return (0);
     }
 
-    *children = (Widget *)
-        XtMalloc((Cardinal) (sizeof(Widget) * (size_t) num_children));
+    *children = XtMallocArray((Cardinal)num_children, (Cardinal)sizeof(Widget));
 
     if (XtIsComposite(parent)) {
         for (i = 0; i < comp->composite.num_children; i++) {

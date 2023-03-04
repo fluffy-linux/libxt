@@ -1803,8 +1803,7 @@ ParseParamSeq(register String str, String **paramSeqP, Cardinal *paramNumP)
     }
 
     if (num_params != 0) {
-        String *paramP = (String *)
-            __XtMalloc((Cardinal) ((num_params + 1) * sizeof(String)));
+        String *paramP = XtMallocArray(num_params + 1, (Cardinal)sizeof(String));
         Cardinal i;
 
         *paramSeqP = paramP;

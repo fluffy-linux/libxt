@@ -768,10 +768,8 @@ CallEventHandlers(Widget widget, XEvent *event, EventMask mask)
             (p->has_type_specifier && event->type == EXT_TYPE(p)))
             numprocs++;
     }
-    proc = (XtEventHandler *)
-        __XtMalloc((Cardinal)
-                   ((size_t) numprocs *
-                    (sizeof(XtEventHandler) + sizeof(XtPointer))));
+    proc = XtMallocArray((Cardinal) numprocs, (Cardinal)
+                         (sizeof(XtEventHandler) + sizeof(XtPointer)));
     closure = (XtPointer *) (proc + numprocs);
 
     numprocs = 0;

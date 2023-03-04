@@ -246,7 +246,7 @@ XtVaGetValues(Widget widget, ...)
     if (total_count != typed_count) {
         size_t limit = (size_t) (total_count - typed_count);
 
-        args = (ArgList) __XtMalloc((unsigned) (limit * sizeof(Arg)));
+        args = XtMallocArray((Cardinal) limit, (Cardinal) sizeof(Arg));
     }
     else
         args = NULL;            /* for lint; really unused */

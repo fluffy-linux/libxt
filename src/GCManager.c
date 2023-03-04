@@ -250,10 +250,8 @@ XtAllocateGC(register Widget widget,
         if (!pd->pixmap_tab) {
             int n;
 
-            pd->pixmap_tab =
-                (Drawable **)
-                __XtMalloc((Cardinal)
-                           ((unsigned) ScreenCount(dpy) * sizeof(Drawable *)));
+            pd->pixmap_tab = XtMallocArray((Cardinal) ScreenCount(dpy),
+                                           (Cardinal) sizeof(Drawable *));
             for (n = 0; n < ScreenCount(dpy); n++)
                 pd->pixmap_tab[n] = NULL;
         }

@@ -179,9 +179,8 @@ ConstructCallbackOffsets(WidgetClass myWidgetClass)
      * offsets occur in the table ahead of the superclass callback
      * offsets so that resource overrides work.
      */
-    newTable = (CallbackTable)
-        __XtMalloc((Cardinal)
-                   (sizeof(XrmResource *) * (size_t) (tableSize + 1)));
+    newTable = XtMallocArray((Cardinal) tableSize + 1,
+                             (Cardinal) sizeof(XrmResource *));
 
     newTable[0] = (XrmResource *) (XtIntPtr) tableSize;
 
