@@ -93,6 +93,10 @@ in this Software without prior written authorization from The Open Group.
 #include <X11/Xmu/Editres.h>
 #endif
 
+#ifdef WIN32
+#include <process.h>		/* for getpid() */
+#endif
+
 /***************************************************************************
  *
  * Note: per the Xt spec, the Shell geometry management assumes in
