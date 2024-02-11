@@ -1170,7 +1170,7 @@ static String
 ExtractLocaleName(String lang)
 {
 
-#if defined(hpux) || defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(sgi) || defined(__osf__) || defined(AIXV3) || defined(WIN32) || defined (linux)
+#if defined(hpux) || defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(__osf__) || defined(AIXV3) || defined(WIN32) || defined (linux)
 #ifdef hpux
 /*
  * We need to discriminated between HPUX 9 and HPUX 10. The equivalent
