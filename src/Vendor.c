@@ -137,7 +137,5 @@ VendorShellClassRec vendorShellClassRec = {
 };
 /* *INDENT-ON* */
 
-#if !defined(AIXSHLIB) || !defined(SHAREDCODE)
 externaldef(vendorshellwidgetclass)
 WidgetClass vendorShellWidgetClass = (WidgetClass) (&vendorShellClassRec);
-#endif
