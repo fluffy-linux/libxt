@@ -101,12 +101,6 @@ in this Software without prior written authorization from The Open Group.
 #define XtInitialize _XtInitialize
 #endif                          /* (SUNSHLIB || AIXSHLIB) && SHAREDCODE */
 
-/*
- * hpux
- * Hand-patched versions of HP-UX prior to version 7.0 can usefully add
- * -DUSE_UNAME in the appropriate config file to get long hostnames.
- */
-
 #ifdef USG
 #define USE_UNAME
 #endif
