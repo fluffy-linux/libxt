@@ -1170,16 +1170,12 @@ static String
 ExtractLocaleName(String lang)
 {
 
-#if defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(AIXV3) || defined(WIN32) || defined (linux)
+#if defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(WIN32) || defined (linux)
 #ifdef WIN32
 #define SKIPCOUNT 1
 #define STARTCHAR '='
 #define ENDCHAR ';'
 #define WHITEFILL
-#else
-#if (defined(AIXV3) && !defined(AIXV4))
-#define STARTCHAR ' '
-#define ENDCHAR ' '
 #else
 #if defined(linux)
 #define STARTSTR "LC_CTYPE="
@@ -1188,7 +1184,6 @@ ExtractLocaleName(String lang)
 #if !defined(sun) || defined(SVR4)
 #define STARTCHAR '/'
 #define ENDCHAR '/'
-#endif
 #endif
 #endif
 #endif
