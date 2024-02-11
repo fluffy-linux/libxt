@@ -1170,7 +1170,7 @@ static String
 ExtractLocaleName(String lang)
 {
 
-#if defined(hpux) || defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(sgi) || defined(__osf__) || defined(AIXV3) || defined(ultrix) || defined(WIN32) || defined (linux)
+#if defined(hpux) || defined(CSRG_BASED) || defined(sun) || defined(SVR4) || defined(sgi) || defined(__osf__) || defined(AIXV3) || defined(WIN32) || defined (linux)
 #ifdef hpux
 /*
  * We need to discriminated between HPUX 9 and HPUX 10. The equivalent
@@ -1186,11 +1186,6 @@ ExtractLocaleName(String lang)
     /* HPUX 10 */
 #define ENDCHAR ' '
 #endif
-#else
-#ifdef ultrix
-#define SKIPCOUNT 2
-#define STARTCHAR '\001'
-#define ENDCHAR '\001'
 #else
 #ifdef WIN32
 #define SKIPCOUNT 1
@@ -1209,7 +1204,6 @@ ExtractLocaleName(String lang)
 #if !defined(sun) || defined(SVR4)
 #define STARTCHAR '/'
 #define ENDCHAR '/'
-#endif
 #endif
 #endif
 #endif
