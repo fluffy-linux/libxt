@@ -46,7 +46,7 @@ XtResourceList \fIresources\fP, Cardinal \fInum_resources\fP, ArgList
 .HP
 void XtVaGetApplicationResources(Widget \fIw\fP, XtPointer \fIbase\fP,
 XtResourceList \fIresources\fP, Cardinal \fInum_resources\fP, ...\^);
-.SH ARGUMENTS 
+.SH ARGUMENTS
 .IP \fIargs\fP 1i
 Specifies the argument list to override resources obtained from the resource database.
 .IP \fIbase\fP 1i
@@ -59,7 +59,7 @@ Specifies the number of resources in the resource list.
 .IP \fIresources\fP 1i
 Specifies the resource list for the subpart.
 .IP \fIw\fP 1i
-Specifies the widget that wants resources for a subpart 
+Specifies the widget that wants resources for a subpart
 or that identifies the resource database to search.
 .IP \fI...\fP 1i
 Specifies the variable arguments to override resources obtained from the resource database.

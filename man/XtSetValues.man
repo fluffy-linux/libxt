@@ -63,8 +63,8 @@ Cardinal \fInum_resources\fP, ...\^);
 .SH ARGUMENTS
 .IP \fIargs\fP 1i
 Specifies the argument list of name/address pairs that contain the resource
-name 
-and either the address into which the resource value is to be stored 
+name
+and either the address into which the resource value is to be stored
 or their new values.
 .IP \fIbase\fP 1i
 Specifies the base address of the subpart data structure where the resources
@@ -78,8 +78,8 @@ Specifies the number of resources in the resource list.
 .IP \fIw\fP 1i
 Specifies the widget.
 .IP \fI...\fP 1i
-Specifies the variable argument list of name/address pairs that contain the resource name 
-and either the address into which the resource value is to be stored 
+Specifies the variable argument list of name/address pairs that contain the resource name
+and either the address into which the resource value is to be stored
 or their new values.
 .SH DESCRIPTION
 The

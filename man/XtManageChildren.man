@@ -215,7 +215,7 @@ is defined with an \fIallows_change_managed_set\fP field with a value of
 or if no
 .B CompositeClassExtension
 is defined, and
-.B XtChangeManagedSet 
+.B XtChangeManagedSet
 was invoked with a NULL \fIdo_change_proc\fP procedure, then the following is
 performed:
 .RS

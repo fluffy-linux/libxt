@@ -131,11 +131,11 @@ with the following arguments specified:
 .RE
 .LP
 .B XtNewString
-returns a pointer to a new string which is a duplicate of 
+returns a pointer to a new string which is a duplicate of
 .IR string .
 If there is insufficient memory to allocate the new block, or the argument is NULL
 .B XtNewString
-returns NULL. The memory can be freed with 
+returns NULL. The memory can be freed with
 .BR XtFree .
 .LP
 The

@@ -56,7 +56,7 @@ Specifies the application context.
 .IP \fImessage\fP 1i
 Specifies the nonfatal error message that is to be reported.
 .IP \fIhandler\fP 1i
-Specifies the new fatal error procedure, which should not return, 
+Specifies the new fatal error procedure, which should not return,
 or the nonfatal error procedure, which usually returns.
 .IP \fImessage\fP 1i
 Specifies the message that is to be reported.

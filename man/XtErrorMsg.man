@@ -65,7 +65,7 @@ Specifies the general kind of error.
 .IP \fItype\fP 1i
 Specifies the detailed name of the error.
 .IP \fImsg_handler\fP 1i
-Specifies the new fatal error procedure, which should not return 
+Specifies the new fatal error procedure, which should not return
 or the nonfatal error procedure, which usually returns.
 .IP \fInum_params\fP 1i
 Specifies the number of values in the parameter list.

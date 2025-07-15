@@ -50,7 +50,7 @@ Widget XtVaAppCreateShell(const char * \fIapplication_name\fP, const char *
 .IP \fIapplication_name\fP 1i
 Specifies the name of the application instance.
 .IP \fIapplication_class\fP 1i
-Specifies the class name of this application, which 
+Specifies the class name of this application, which
 usually is the generic name for all instances of this application.
 .IP \fIwidget_class\fP 1i
 Specifies the widget class that the application top-level widget should be.
