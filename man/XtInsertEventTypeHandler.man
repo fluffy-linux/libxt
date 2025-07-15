@@ -202,7 +202,6 @@ returns
 if any event handler was called and
 .B False
 otherwise.
-.LP
 .SH "SEE ALSO"
 XtGetKeyboardFocusWidget(__libmansuffix__)
 .br

@@ -78,7 +78,6 @@ function initializes the Intrinsics internals.
 If
 .B XtToolkitInitialize
 was previously called it returns immediately.
-.LP
 .SH "SEE ALSO"
 XtDisplayInitialize(__libmansuffix__)
 .br

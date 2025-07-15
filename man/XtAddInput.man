@@ -47,7 +47,6 @@ XtIntervalId XtAddTimeOut(unsigned long \fIinterval\fP, XtTimerCallbackProc
 .HP
 XtWorkProcId XtAddWorkProc(XtWorkProc \fIproc\fP, XtPointer
 \fIclient_data\fP);
-.LP
 .SH ARGUMENTS
 .IP \fIclient_data\fP 1i
 Specifies the argument that is to be passed to the specified procedure

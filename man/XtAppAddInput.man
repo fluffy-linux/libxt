@@ -92,7 +92,6 @@ XtAppAddTimeOut(__libmansuffix__),XtAppAddSignal(__libmansuffix__)
 \fI\*(xT\fP
 .br
 \fI\*(xL\fP
-.LP
 .SH "BUGS"
 In ANSI C it is necessary to cast the condition to an XtPointer, e.g.:
 .RS 4

@@ -50,10 +50,8 @@ XtLanguageProc XtSetLanguageProc(XtAppContext \fIapp_context\fP, XtLanguageProc
 .IP \fIapp_context\fP 1i
 Specifies the application context in which the language procedure
 is to be used, or NULL.
-.LP
 .IP \fIproc\fP 1i
 Specifies the language procedure, or NULL.
-.LP
 .IP \fIclient_data\fP 1i
 Specifies additional client data to be passed to the language procedure
 when it is called.

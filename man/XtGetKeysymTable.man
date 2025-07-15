@@ -48,20 +48,15 @@ KeyCode** \fIkeycodes_return\fP, Cardinal* \fIkeycount_return\fP);
 .SH ARGUMENTS
 .IP \fIdisplay\fP 1i
 Specifies the display whose table is required.
-.LP
 .IP \fImin_keycode_return\fP 1i
 Returns the minimum KeyCode valid for the display.
-.LP
 .IP \fIkeysyms_per_keycode_return\fP
 Returns the number of KeySyms stored for each KeyCode.
-.LP
 .IP \fIkeysym\fP 1i
 Specifies the KeySym for which to search.
-.LP
 .IP \fIkeycodes_return\fP 1i
 Returns a list of KeyCodes that have \fIkeysym\fP associated with them,
 or NULL if \fIkeycount_return\fP is 0.
-.LP
 .IP \fIkeycount_return\fP 1i
 Returns the number of KeyCodes in the keycode list.
 .SH DESCRIPTION
