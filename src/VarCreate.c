@@ -25,7 +25,7 @@ DEALINGS IN THE SOFTWARE.
 
 /*
 
-Copyright 1885, 1986, 1987, 1988, 1989, 1994, 1998  The Open Group
+Copyright 1985, 1986, 1987, 1988, 1989, 1994, 1998  The Open Group
 
 Permission to use, copy, modify, distribute, and sell this software and its
 documentation for any purpose is hereby granted without fee, provided that
