@@ -89,10 +89,6 @@ in this Software without prior written authorization from The Open Group.
 #include <stdlib.h>
 #include <unistd.h>
 
-#ifdef EDITRES
-#include <X11/Xmu/Editres.h>
-#endif
-
 #ifdef WIN32
 #include <process.h>		/* for getpid() */
 #endif
@@ -1051,10 +1047,6 @@ Initialize(Widget req _X_UNUSED,
 
     XtAddEventHandler(new, (EventMask) StructureNotifyMask,
                       TRUE, EventHandler, (XtPointer) NULL);
-
-#ifdef EDITRES
-    XtAddEventHandler(new, (EventMask) 0, TRUE, _XEditResCheckMessages, NULL);
-#endif
 }
 
 static void
@@ -2569,7 +2561,7 @@ TopLevelSetValues(Widget oldW,
 /* do not assume it's terminated by a NULL element */
 static _XtString *
 NewArgv(int count, _XtString *str)
-{                 
+{
     Cardinal nbytes = 0;
     Cardinal num = 0;
     _XtString *newarray;
@@ -3471,7 +3463,7 @@ static _XtString *
 EditCommand(_XtString str,      /* if not NULL, the sm_client_id */
             _XtString *src1,   /* first choice */
             _XtString *src2)   /* alternate */
-{   
+{
     Boolean have;
     Boolean want;
     int count;
