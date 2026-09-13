@@ -492,7 +492,7 @@ _XtVaToTypedArgList(va_list var,
     args = (XtTypedArgList)
         __XtCalloc((Cardinal) max_count , sizeof(XtTypedArg));
     if (!args)
-    	return;	    
+	return;
 
     count=0;
 

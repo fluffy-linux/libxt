@@ -2454,7 +2454,7 @@ circling back for the next event.
 </para>
 
 <para>
-The design of 
+The design of
 <xref linkend='XtAppMainLoop' xrefstyle='select: title'/>
 has changed since Release 6.
 Originally it looped over calls to

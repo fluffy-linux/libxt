@@ -479,7 +479,7 @@ GetResources(Widget widget,             /* Widget resources are associated with 
              XtTypedArgList typed_args, /* Typed arg list to override resources */
              Cardinal *pNumTypedArgs,   /* number of items in typed arg list    */
              Boolean tm_hack)           /* do baseTranslations                  */
-{            
+{
 /*
  * assert: *pNumTypedArgs == 0 if num_args > 0
  * assert: num_args == 0 if *pNumTypedArgs > 0
@@ -937,7 +937,7 @@ CacheArgs(ArgList args,
           XrmQuarkList quark_cache,
           Cardinal num_quarks,
           XrmQuarkList *pQuarks)        /* RETURN */
-{        
+{
     register XrmQuarkList quarks;
     register Cardinal i;
     register Cardinal count;

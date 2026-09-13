@@ -80,7 +80,7 @@ GetValues(char *const base,             /* Base address to fetch values from */
           register Cardinal num_resources, /* number of items in resources   */
           ArgList args,                 /* The resource values requested     */
           Cardinal num_args)            /* number of items in arg list       */
-{                
+{
     register ArgList arg;
     register Cardinal i;
     register XrmName argName;

@@ -1003,7 +1003,7 @@ prototypes for the X Toolkit Intrinsics library.
 Its developers were also concerned with porting the library
 to platforms with different size-constraints.
 They defined different types (used in the function prototypes)
-depending on whether a &ldquo;wide&rdquo; parameter type was appropriate: 
+depending on whether a &ldquo;wide&rdquo; parameter type was appropriate:
 <programlisting>
 /* _Xt names are private to Xt implementation, do not use in client code */
 #if NeedWidePrototypes
@@ -1155,7 +1155,7 @@ For example:
 <itemizedlist>
 <listitem>
 <para>
-Most of the parameters which used <type>String</type> are unmodified; 
+Most of the parameters which used <type>String</type> are unmodified;
 a few (such as the <emphasis remap='I'>argv</emphasis>&ndash;parameters)
 are actually read/write.
 They are now <type>char*</type> parameters.

@@ -717,7 +717,7 @@ GetConversion(Select ctx,       /* logical owner */
               Atom target,
               Atom property,    /* requestor's property */
               Widget widget)    /* physical owner (receives events) */
-{                  
+{
     XtPointer value = NULL;
     unsigned long length;
     int format;
