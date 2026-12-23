@@ -83,6 +83,7 @@ in this Software without prior written authorization from The Open Group.
 #include <direct.h>             /* for _getdrives() */
 #endif
 
+#include <glob.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -1080,6 +1081,23 @@ static Boolean Resolve(register _Xconst char *source,   /* The source string */
 #undef escape
 }
 
+/*
+ * Each Fluffy package has its application defaults in its own directory, so
+ * a search path's file may have wildcards (/sw/<any package>/share/X11/...):
+ * NAME, of PATH_MAX bytes, becomes the first file that matches.
+ */
+static void
+FirstMatch(char *name)
+{
+    glob_t files;
+
+    if (strchr(name, '*') == NULL || glob(name, 0, NULL, &files) != 0)
+        return;
+    if (strlen(files.gl_pathv[0]) < PATH_MAX)
+        strcpy(name, files.gl_pathv[0]);
+    globfree(&files);
+}
+
 _XtString
 XtFindFile(_Xconst _XtString path,
            Substitution substitutions,
@@ -1118,6 +1136,7 @@ XtFindFile(_Xconst _XtString path,
         }
         len = (int) (colon - path);
         if (Resolve(path, len, substitutions, num_substitutions, buf, '/')) {
+            FirstMatch(buf);
             if (firstTime || strcmp(buf1, buf2) != 0) {
 #ifdef XNL_DEBUG
                 printf("Testing file %s\n", buf);
